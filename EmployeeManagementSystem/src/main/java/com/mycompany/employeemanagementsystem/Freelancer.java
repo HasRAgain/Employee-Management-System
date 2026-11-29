@@ -2,15 +2,16 @@ package com.mycompany.employeemanagementsystem;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
-import java.time.format.TextStyle;
 import java.util.Locale;
 
-public class Freelancer extends Employee {
+public abstract class Freelancer extends Employee{
     protected int contractDuration;
     protected LocalDate contractEndDate;
 
-    public Freelancer(String emp_id, String name, String department, double salary,
-                      int contractDuration, LocalDate contractEndDate) {
+    public Freelancer(String emp_id, String name, 
+            String department, double salary,
+            int contractDuration, LocalDate contractEndDate) {
+        
         super(emp_id, name, department, salary);
         this.contractDuration = contractDuration;
         this.contractEndDate = contractEndDate;
