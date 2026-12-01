@@ -9,22 +9,22 @@ package com.mycompany.employeemanagementsystem;
  * @author ACER
  */
 public class Accountant extends Employee implements PaidLeavable {
-
+     
+    protected String accountingPeriod;
+    protected double budgetLimit;
+    protected int leaveQuota;
+    
     public Accountant(String emp_id, String name, String department, double salary, String accountingPeriod, double budgetLimit) {
         super(emp_id, name, department, salary);
         this.accountingPeriod = accountingPeriod;
         this.budgetLimit = budgetLimit;
     }
     
-    protected String accountingPeriod;
-    protected double budgetLimit;
-    protected int leaveQuota;;
-    
     public double calculatePayroll(Employee emp) {
     if (emp instanceof Freelancer) {
         // Lakukan Type Casting agar bisa mengakses method khusus Freelancer
         Freelancer freelancer = (Freelancer) emp;
-        return freelancer.calculateContractPayment();[cite: 1]
+        return freelancer.calculateContractPayment();
     } else {
         return emp.getSalary(); 
     }
@@ -36,8 +36,7 @@ public class Accountant extends Employee implements PaidLeavable {
         System.out.println("==========================================");
 
         double totalPengeluaranGaji = 0;
-
-        // Loop untuk mengeprint setiap karyawan yang ada
+        
         for (Employee emp : daftarKaryawan) {
             emp.displayInfo(); // Memanggil displayInfo masing-masing
             double totalBayar = calculatePayroll(emp);
