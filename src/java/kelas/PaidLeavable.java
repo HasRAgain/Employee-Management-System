@@ -10,11 +10,6 @@ import java.time.LocalDate;
  *
  * @author ACER
  */
-<<<<<<< HEAD:src/java/kelas/PaidLeavable.java
-public interface PaidLeavable {
-    String applyLeave();
-}
-=======
 public class FreelanceDeveloper extends Freelancer{
     private String programmingLanguage;
     private String portofolio;
@@ -60,4 +55,3 @@ public class FreelanceDeveloper extends Freelancer{
     }
    
 }
->>>>>>> b989d6464e2457266a5e5e890b53646b9e1e3548:EmployeeManagementSystem/src/main/java/com/mycompany/employeemanagementsystem/FreelanceDeveloper.java
