@@ -49,6 +49,14 @@ public abstract class Employee {
 
     public abstract void performDailyTask();
 
+    public String getEmpId() {
+        return emp_id;
+    }
+
+    public String getDepartment() {
+        return department;
+    }
+    
     public String getName() {
         return name;
     }
