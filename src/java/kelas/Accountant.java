@@ -28,6 +28,7 @@ public class Accountant extends Employee implements PaidLeavable {
     } else {
         return emp.getSalary(); 
     }
+    }
 
     public void generateFinancialReport(List<Employee> daftarKaryawan) {
         System.out.println("==========================================");
