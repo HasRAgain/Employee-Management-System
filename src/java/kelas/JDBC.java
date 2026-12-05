@@ -39,6 +39,14 @@ public class JDBC {
             message = e.getMessage();
         }
     }
+
+    public Connection getConnection() throws SQLException {
+        connect();
+        if (!isConnected) {
+            throw new SQLException(message);
+        }
+        return con;
+    }
     
     public void runQuery(String query) {
         try {

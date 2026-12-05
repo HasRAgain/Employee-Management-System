@@ -12,10 +12,8 @@ public class EmployeeManagement {
         Developer dev = new Developer("E01", "Budi", "IT", 8000000, "Java", 1);
         ProjectManager pm = new ProjectManager("E02", "Rina", "Manajemen", 12000000,
                 "Aplikasi Kasir", LocalDate.of(2027, 1, 31), 12);
-        Accountant acc = new Accountant("E03", "Sari", "Keuangan", 7000000,
-                "Desember 2026", 100000000, 12);
-        Accountant accHemat = new Accountant("E04", "Doni", "Keuangan", 7000000,
-                "Desember 2026", 10000000, 12);
+        Accountant acc = new Accountant("E03", "Sari", "Keuangan", 7000000, "Desember 2026", 100000000);
+        Accountant accHemat = new Accountant("E04", "Doni", "Keuangan", 7000000,"Desember 2026", 10000000);
 
         FreelanceDeveloper fd = new FreelanceDeveloper("Python", "github.com/andi",
                 "F01", "Andi", "IT", 5000000, 60, LocalDate.of(2027, 3, 1));

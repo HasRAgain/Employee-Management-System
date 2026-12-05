@@ -1,4 +1,4 @@
-package servlet;
+package fitur;
 
 import dao.FinancialReportDAO;
 import jakarta.servlet.ServletException;
