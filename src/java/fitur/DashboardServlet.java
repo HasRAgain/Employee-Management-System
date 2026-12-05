@@ -26,7 +26,7 @@ public class DashboardServlet extends HttpServlet {
     private static final String VIEW = "/WEB-INF/views/dashboard.jsp";
 
     private static final String STATS_SQL
-            = "SELECT COUNT(*) AS total, COUNT(DISTINCT department) AS departments, "
+            = "SELECT COUNT(*) AS total, COUNT(DISTINCT department_id) AS departments, "
             + "COALESCE(SUM(salary), 0) AS payroll FROM employees";
 
     @Override
