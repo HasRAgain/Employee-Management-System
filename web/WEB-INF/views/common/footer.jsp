@@ -3,11 +3,9 @@
     Pair with common/header.jsp.
 --%>
 <%@ page contentType="text/html;charset=UTF-8" pageEncoding="UTF-8" %>
-<%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
-<jsp:useBean id="now" class="java.util.Date"/>
     <footer class="mt-auto py-3 bg-white border-top">
         <div class="container text-center text-muted small">
-            &copy; <fmt:formatDate value="${now}" pattern="yyyy"/> Employee Management System
+            &copy; <%= java.time.Year.now() %> Employee Management System
         </div>
     </footer>
 
