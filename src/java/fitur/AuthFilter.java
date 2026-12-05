@@ -18,7 +18,7 @@ import java.util.Set;
  */
 @WebFilter(filterName = "AuthFilter", urlPatterns = {"/*"})
 public class AuthFilter implements Filter {
-
+    private static final boolean DISABLE_LOGIN = true;
     /** Reachable without logging in. */
     private static final Set<String> PUBLIC_PATHS = Set.of("/login", "/logout");
     /** Static resources (css/js/images) you may add later under web/assets/. */
@@ -43,6 +43,15 @@ public class AuthFilter implements Filter {
             response.sendRedirect(contextPath + "/dashboard");
             return;
         }
+
+        if (DISABLE_LOGIN && !isLoggedIn(request)) {
+            HttpSession guest = request.getSession(true);
+            guest.setAttribute(LoginServlet.ATTR_USER_ID, 0);
+            guest.setAttribute(LoginServlet.ATTR_USERNAME, "guest");
+            guest.setAttribute(LoginServlet.ATTR_FULL_NAME, "Guest");
+            guest.setAttribute(LoginServlet.ATTR_ROLE, "GUEST");
+        }
+
 
         if (isPublic(path)) {
             chain.doFilter(request, response);
