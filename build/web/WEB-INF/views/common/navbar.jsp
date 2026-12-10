@@ -6,13 +6,14 @@
         </jsp:include>
 --%>
 <%@ page contentType="text/html;charset=UTF-8" pageEncoding="UTF-8" %>
-<%@ taglib prefix="c" uri="jakarta.tags.core" %>
-<c:set var="ctx" value="${pageContext.request.contextPath}"/>
+<%@ page import="fitur.Html" %>
+<% pageContext.setAttribute("ctx", request.getContextPath()); %>
 <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
     <div class="container">
         <a class="navbar-brand" href="${ctx}/dashboard">Employee Management System</a>
 
-        <c:if test="${not empty sessionScope.userId}">
+        <% jakarta.servlet.http.HttpSession navSes = request.getSession(false);
+   if (navSes != null && navSes.getAttribute("userId") != null) { %>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
                     data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false"
                     aria-label="Toggle navigation">
@@ -30,14 +31,14 @@
 
                 <div class="d-flex align-items-center gap-3 text-light">
                     <span class="small">
-                        <c:out value="${sessionScope.fullName}"/>
-                        <span class="badge text-bg-secondary ms-1"><c:out value="${sessionScope.role}"/></span>
+                        ${Html.esc(sessionScope.fullName)}
+                        <span class="badge text-bg-secondary ms-1">${Html.esc(sessionScope.role)}</span>
                     </span>
                     <form action="${ctx}/logout" method="post" class="m-0">
                         <button type="submit" class="btn btn-outline-light btn-sm">Log out</button>
                     </form>
                 </div>
             </div>
-        </c:if>
+        <% } %>
     </div>
 </nav>
