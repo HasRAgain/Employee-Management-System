@@ -11,12 +11,12 @@ import java.time.LocalDate;
  * @author ACER
  */
 public class ProjectManager extends Employee implements PaidLeavable {
- protected String managedProject;
+    protected String managedProject;
     protected LocalDate projectDeadline;
     protected int leaveQuota;
 
     public ProjectManager(String id, String name, String department, double salary,
-                          String managedProject, LocalDate projectDeadline, int leaveQuota) {
+            String managedProject, LocalDate projectDeadline, int leaveQuota) {
         super(id, name, department, salary);
         this.managedProject = managedProject;
         this.projectDeadline = projectDeadline;
@@ -43,14 +43,14 @@ public class ProjectManager extends Employee implements PaidLeavable {
     public void performDailyTask() {
         System.out.println(name + " Sedang me-manage timeline proyek dan koordinasi antar tim.");
     }
-    
+
     @Override
     public String applyLeave() {
-        if (this.leaveQuota > 1) {
-            this.leaveQuota = this.leaveQuota - 1;
-            return ("Usulan cuti berbayar " + this.name + " disetujui");
+        if (this.leaveQuota > 0) {
+            this.leaveQuota--;
+            return "Usulan cuti berbayar " + this.name + " disetujui";
         } else {
-            return ("Kuota cuti berbayar " + this.name + " tidak mencukupi");
+            return "Kuota cuti berbayar " + this.name + " tidak mencukupi";
         }
     }
 }
