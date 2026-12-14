@@ -13,7 +13,7 @@ public class Developer extends Employee implements PaidLeavable {
     private int leaveQuota;
 
     public Developer(String emp_id, String name, String department, double salary,
-                     String programmingLanguage, int leaveQuota) {
+            String programmingLanguage, int leaveQuota) {
         super(emp_id, name, department, salary);
         this.programmingLanguage = programmingLanguage;
         this.leaveQuota = leaveQuota;
@@ -24,7 +24,7 @@ public class Developer extends Employee implements PaidLeavable {
         System.out.println("Developer " + name + " sedang menulis program aplikasi");
     }
 
-   @Override
+    @Override
     public String applyLeave() {
         if (this.leaveQuota > 0) {
             this.leaveQuota--;
