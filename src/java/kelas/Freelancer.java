@@ -2,10 +2,10 @@ package kelas;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
-import java.util.Locale;
 import java.time.format.TextStyle;
+import java.util.Locale;
 
-public abstract class Freelancer extends Employee{
+public abstract class Freelancer extends Employee {
     protected int contractDuration;
     protected LocalDate contractEndDate;
 
@@ -47,5 +47,13 @@ public abstract class Freelancer extends Employee{
         System.out.println("Durasi Kontrak       : " + contractDuration + " hari");
         System.out.println("Total Bayar Kontrak  : Rp " + String.format("%,.2f", calculateContractPayment()));
         System.out.println("Akhir Kontrak        : " + contractEndDate);
+    }
+
+    public int getContractDuration() {
+        return contractDuration;
+    }
+
+    public LocalDate getContractEndDate() {
+        return contractEndDate;
     }
 }
