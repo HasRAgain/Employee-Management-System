@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package kelas;
 
 import java.time.LocalDate;
@@ -10,7 +6,7 @@ import java.time.LocalDate;
  *
  * @author ACER
  */
-public class FreelanceProjectManager  extends Freelancer {
+public class FreelanceProjectManager extends Freelancer {
     protected String managedProject;
     protected String clientName;
 
@@ -23,14 +19,14 @@ public class FreelanceProjectManager  extends Freelancer {
     }
 
     public void assignProject(Employee emp) {
-        System.out.println("Freelance PM " + name + " Pemberian tugas Proyek'" + managedProject + " ke " + emp.getName());
+        System.out.println("Freelance PM " + name + " Pemberian tugas Proyek '" + managedProject + "' ke " + emp.getName());
     }
 
     public void submitProgressionReport() {
         System.out.println("Mensubmit Laporan Perkembangan Proyek untuk Klien: " + clientName);
     }
 
-   @Override
+    @Override
     public void displayInfo() {
         super.displayInfo();
         System.out.println("Proyek yang dikerjakan: " + managedProject);
@@ -40,6 +36,14 @@ public class FreelanceProjectManager  extends Freelancer {
 
     @Override
     public void performDailyTask() {
-        System.out.println(name + " Sedang mengkoordinasikan proyek " + managedProject + "untuk klien" + clientName);
+        System.out.println(name + " Sedang mengkoordinasikan proyek " + managedProject + " untuk klien " + clientName);
+    }
+
+    public String getManagedProject() {
+        return managedProject;
+    }
+
+    public String getClientName() {
+        return clientName;
     }
 }
