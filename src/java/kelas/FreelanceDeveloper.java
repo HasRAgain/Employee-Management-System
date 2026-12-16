@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package kelas;
 
 import java.time.LocalDate;
@@ -10,7 +6,7 @@ import java.time.LocalDate;
  *
  * @author ACER
  */
-public class FreelanceDeveloper extends Freelancer{
+public class FreelanceDeveloper extends Freelancer {
     private String programmingLanguage;
     private String portofolio;
 
@@ -50,5 +46,12 @@ public class FreelanceDeveloper extends Freelancer{
         System.out.println("Developer " + name
                 + " sedang menulis program aplikasi");
     }
-   
+
+    public String getProgrammingLanguage() {
+        return programmingLanguage;
+    }
+
+    public String getPortofolio() {
+        return portofolio;
+    }
 }
