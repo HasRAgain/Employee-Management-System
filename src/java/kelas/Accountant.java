@@ -1,6 +1,5 @@
 package kelas;
 
-
 import java.util.List;
 
 /**
@@ -13,7 +12,8 @@ public class Accountant extends Employee implements PaidLeavable {
     protected double budgetLimit;
     protected int leaveQuota;
     
-    public Accountant(String emp_id, String name, String department, double salary, String accountingPeriod, double budgetLimit) {
+    public Accountant(String emp_id, String name, String department, double salary,
+            String accountingPeriod, double budgetLimit, int leaveQuota) {
         super(emp_id, name, department, salary);
         this.accountingPeriod = accountingPeriod;
         this.budgetLimit = budgetLimit;
@@ -21,13 +21,12 @@ public class Accountant extends Employee implements PaidLeavable {
     }
     
     public double calculatePayroll(Employee emp) {
-    if (emp instanceof Freelancer) {
-        // Lakukan Type Casting agar bisa mengakses method khusus Freelancer
-        Freelancer freelancer = (Freelancer) emp;
-        return freelancer.calculateContractPayment();
-    } else {
-        return emp.getSalary(); 
-    }
+        if (emp instanceof Freelancer) {
+            Freelancer freelancer = (Freelancer) emp;
+            return freelancer.calculateContractPayment();
+        } else {
+            return emp.getSalary(); 
+        }
     }
 
     public void generateFinancialReport(List<Employee> daftarKaryawan) {
@@ -58,14 +57,12 @@ public class Accountant extends Employee implements PaidLeavable {
 
     @Override
     public void displayInfo() {
-        // Menampilkan informasi detail akuntan
         System.out.println("Nama Akuntan: " + getName());
         System.out.println("Periode Akuntan: " + accountingPeriod);
     }
 
     @Override
     public void performDailyTask() {
-        // Tugas harian seorang akuntan
         System.out.println("Akuntan sedang memverifikasi catatan keuangan dan buku besar.");
     }
 
@@ -77,5 +74,17 @@ public class Accountant extends Employee implements PaidLeavable {
         } else {
             return "Kuota cuti berbayar " + this.name + " tidak mencukupi";
         }
+    }
+
+    public String getAccountingPeriod() {
+        return accountingPeriod;
+    }
+
+    public double getBudgetLimit() {
+        return budgetLimit;
+    }
+
+    public int getLeaveQuota() {
+        return leaveQuota;
     }
 }
