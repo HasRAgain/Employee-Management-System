@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package kelas;
 
 import java.time.LocalDate;
@@ -24,11 +20,11 @@ public class ProjectManager extends Employee implements PaidLeavable {
     }
 
     public void assignProject(Employee emp) {
-        System.out.println("Pemberian tugas Proyek : " + managedProject + "ke" + emp.getName());
+        System.out.println("Pemberian tugas Proyek : " + managedProject + " ke " + emp.getName());
     }
 
     public void submitProgressionReport() {
-        System.out.println("Mensubmit Laporan Perkembangan untuk Proyek :" + managedProject);
+        System.out.println("Mensubmit Laporan Perkembangan untuk Proyek : " + managedProject);
     }
 
     @Override
@@ -52,5 +48,17 @@ public class ProjectManager extends Employee implements PaidLeavable {
         } else {
             return "Kuota cuti berbayar " + this.name + " tidak mencukupi";
         }
+    }
+
+    public String getManagedProject() {
+        return managedProject;
+    }
+
+    public LocalDate getProjectDeadline() {
+        return projectDeadline;
+    }
+
+    public int getLeaveQuota() {
+        return leaveQuota;
     }
 }
