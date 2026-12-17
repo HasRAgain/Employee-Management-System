@@ -120,11 +120,11 @@ public class ProjectDAO {
     }
 
     // 7. Ambil daftar karyawan yang BELUM di-assign ke proyek tersebut (untuk dropdown)
-    public List> findAvailableEmployees(int projectId) throws SQLException {
+    public List<Map<String, String>> findAvailableEmployees(int projectId) throws SQLException {
         String sql = "SELECT emp_id, name, role FROM employees " +
                      "WHERE emp_id NOT IN (SELECT emp_id FROM project_assignments WHERE project_id = ?) " +
                      "ORDER BY name ASC";
-        List> list = new ArrayList<>();
+        List<Map<String, String>> list = new ArrayList<>();
         try (Connection con = Db.getConnection();
              PreparedStatement ps = con.prepareStatement(sql)) {
             ps.setInt(1, projectId);
