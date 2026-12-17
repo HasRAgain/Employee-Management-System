@@ -18,6 +18,8 @@ import kelas.FreelanceDeveloper;
 import kelas.FreelanceProjectManager;
 import kelas.ProjectManager;
 
+import dao.EmployeeDAO;
+
 @WebServlet("/employee")
 public class EmployeeServlet extends HttpServlet {
 
